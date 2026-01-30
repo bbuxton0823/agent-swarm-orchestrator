@@ -1,0 +1,92 @@
+# Dynamic Agent Swarm Orchestrator - Dependencies
+
+# Core Dependencies
+dataclasses>=0.6; python_version < "3.7"
+typing-extensions>=3.7.4
+enum34>=1.1.6; python_version < "3.4"
+
+# OpenClaw Integration
+# Note: Install OpenClaw separately: npm install -g openclaw@latest
+
+# Optional Dependencies for Enhanced Features
+pydantic>=1.8.0,<2.0.0          # Data validation and settings
+numpy>=1.21.0                   # Numerical computations for optimization
+pandas>=1.3.0                   # Data analysis for performance metrics
+matplotlib>=3.5.0               # Visualization for monitoring
+seaborn>=0.11.0                 # Statistical plotting
+plotly>=5.0.0                   # Interactive charts
+rich>=10.0.0                    # Enhanced terminal output
+click>=8.0.0                    # Command-line interface
+
+# Development Dependencies
+pytest>=6.2.0                   # Testing framework
+pytest-cov>=2.12.0              # Coverage reporting
+pytest-mock>=3.6.0              # Mocking utilities
+black>=22.0.0                   # Code formatting
+flake8>=4.0.0                   # Linting
+mypy>=0.950                     # Type checking
+pre-commit>=2.15.0              # Git hooks
+sphinx>=4.0.0                   # Documentation generation
+sphinx-rtd-theme>=1.0.0         # Documentation theme
+
+# Performance Monitoring (Optional)
+psutil>=5.8.0                   # System resource monitoring
+memory-profiler>=0.60.0         # Memory usage tracking
+
+# Cloud Integration (Optional)
+boto3>=1.20.0                   # AWS integration
+google-cloud-storage>=2.0.0     # Google Cloud integration
+azure-storage-blob>=12.0.0      # Azure integration
+
+# Async Support (Optional)
+asyncio>=3.4.3; python_version < "3.7"
+aiohttp>=3.8.0                  # Async HTTP client
+
+# Configuration Management
+python-dotenv>=0.19.0           # Environment variable loading
+pyyaml>=6.0                     # YAML configuration files
+toml>=0.10.2                    # TOML configuration files
+
+# Logging and Monitoring
+structlog>=21.0.0               # Structured logging
+prometheus-client>=0.12.0       # Metrics collection
+
+# Security
+cryptography>=36.0.0            # Cryptographic operations
+jwt>=1.3.1                      # JWT token handling
+
+# API Integration
+requests>=2.27.0                # HTTP requests
+httpx>=0.23.0                   # Modern HTTP client
+websockets>=10.0                # WebSocket support
+
+# Data Processing
+jsonschema>=4.0.0               # JSON schema validation
+marshmallow>=3.14.0             # Serialization/deserialization
+
+# Caching (Optional)
+redis>=4.0.0                    # Redis caching
+diskcache>=5.4.0               # Local disk caching
+
+# Database Support (Optional)
+sqlalchemy>=1.4.0              # SQL toolkit
+sqlite3                        # Built-in SQLite support
+psycopg2-binary>=2.9.0         # PostgreSQL adapter
+
+# Task Queue (Optional)
+celery>=5.2.0                  # Distributed task queue
+redis>=4.0.0                   # Message broker for Celery
+
+# Machine Learning (Optional - for optimization)
+scikit-learn>=1.0.0            # ML algorithms
+optuna>=3.0.0                  # Hyperparameter optimization
+
+# Development Tools
+jupyter>=1.0.0                 # Interactive development
+ipython>=8.0.0                 # Enhanced Python shell
+notebook>=6.4.0                # Jupyter notebook
+
+# Documentation Dependencies
+mkdocs>=1.4.0                  # Documentation site generator
+mkdocs-material>=8.0.0         # Material theme for MkDocs
+mkdocs-mermaid2-plugin>=0.6.0  # Diagram support
