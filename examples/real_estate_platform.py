@@ -4,17 +4,25 @@ Real Estate Analytics Platform - Complex Swarm Example
 Demonstrates hierarchical coordination for enterprise-level project
 """
 
-from src.orchestrator import MasterOrchestrator
 import json
+import os
+import sys
+
+try:
+    from swarm_orchestrator import MasterOrchestrator
+except ImportError:
+    # Allow running directly from a repo checkout without installation
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from src.orchestrator import MasterOrchestrator
 
 def real_estate_platform_example():
     """
     Example: Build comprehensive real estate analytics platform
-    
+
     Expected outcome:
-    - 25-35 agents across 4 divisions
+    - ~9 agents across research, development, and quality divisions
     - Hierarchical coordination
-    - $80-100/day operational cost
+    - ~$55/day operational cost
     - 6-8 week development timeline
     """
     
@@ -32,18 +40,18 @@ def real_estate_platform_example():
             "humanizer", "tweet-writer", "second-brain", "youtube-watcher"
         ],
         model_config={
-            "orchestrator": "opus-4.5",
-            "coordinators": "sonnet-4",
+            "orchestrator": "claude-opus-4-8",
+            "coordinators": "claude-sonnet-5",
             "specialists": "deepseek",
             "qa": "kimi",
             "gemini": "gemini-2.0"
         },
         cost_config={
-            "opus-4.5": 20.0,  # Premium for strategic decisions
-            "sonnet-4": 8.0,   # Mid-tier for complex work
-            "deepseek": 2.5,   # Cost-effective for specialists
-            "kimi": 2.0,       # Budget-friendly for QA
-            "gemini-2.0": 3.0  # Competitive for content
+            "claude-opus-4-8": 20.0,  # Premium for strategic decisions
+            "claude-sonnet-5": 8.0,   # Mid-tier for complex work
+            "deepseek": 2.5,          # Cost-effective for specialists
+            "kimi": 2.0,              # Budget-friendly for QA
+            "gemini-2.0": 3.0         # Competitive for content
         }
     )
     
@@ -163,9 +171,10 @@ def real_estate_platform_example():
     
     total_daily = 0
     for model, count in model_costs.items():
-        daily_cost = orchestrator.cost_config[model] * count
+        model_daily_rate = orchestrator.cost_config.get(model, 5.0)
+        daily_cost = model_daily_rate * count
         total_daily += daily_cost
-        print(f"   {model}: {count} agents × ${orchestrator.cost_config[model]}/day = ${daily_cost:.2f}/day")
+        print(f"   {model}: {count} agents × ${model_daily_rate}/day = ${daily_cost:.2f}/day")
     
     print(f"   Total Daily: ${total_daily:.2f}")
     print(f"   Weekly: ${total_daily * 7:.2f}")
@@ -179,7 +188,7 @@ def real_estate_platform_example():
     print(f"\n📈 ROI ANALYSIS")
     print("-" * 40)
     print(f"   Traditional Team (3 devs × 12 months): ${traditional_cost:,}")
-    print(f"   AI Swarm (32 agents × 8 weeks): ${ai_swarm_cost:,.2f}")
+    print(f"   AI Swarm ({result['agents_spawned']} agents × 8 weeks): ${ai_swarm_cost:,.2f}")
     print(f"   Savings: ${savings:,.2f} ({savings/traditional_cost*100:.1f}%)")
     print(f"   Time to Market: 8 weeks vs 12+ months")
     

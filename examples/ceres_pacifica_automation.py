@@ -4,8 +4,16 @@ Ceres Pacifica Business Automation - Practical Swarm Example
 Demonstrates moderate complexity swarm for business process automation
 """
 
-from src.orchestrator import MasterOrchestrator
 import json
+import os
+import sys
+
+try:
+    from swarm_orchestrator import MasterOrchestrator
+except ImportError:
+    # Allow running directly from a repo checkout without installation
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from src.orchestrator import MasterOrchestrator
 
 def ceres_pacifica_automation_example():
     """
@@ -18,9 +26,9 @@ def ceres_pacifica_automation_example():
     - Need: Streamlined workflows, automated reporting, compliance tracking
     
     Expected Swarm:
-    - 8-12 agents (moderate complexity)
-    - Flat to hierarchical coordination
-    - $35-45/day operational cost
+    - ~9 agents (complex, multi-domain automation)
+    - Hierarchical coordination
+    - ~$55/day operational cost
     - 3-4 week development timeline
     """
     
@@ -36,16 +44,17 @@ def ceres_pacifica_automation_example():
             "remind-me", "self-improvement", "frontend-design"
         ],
         model_config={
-            "orchestrator": "opus-4.5",     # Strategic decisions
-            "coordinators": "sonnet-4",     # Complex coordination  
-            "specialists": "deepseek",      # Cost-effective execution
-            "qa": "kimi"                   # Budget-friendly QA
+            "orchestrator": "claude-opus-4-8",   # Strategic decisions
+            "coordinators": "claude-sonnet-5",   # Complex coordination
+            "specialists": "deepseek",           # Cost-effective execution
+            "qa": "kimi"                         # Budget-friendly QA
         },
         cost_config={
-            "opus-4.5": 20.0,
-            "sonnet-4": 8.0,
+            "claude-opus-4-8": 20.0,
+            "claude-sonnet-5": 8.0,
             "deepseek": 2.5,
-            "kimi": 2.0
+            "kimi": 2.0,
+            "gemini": 3.0
         }
     )
     
@@ -102,7 +111,7 @@ def ceres_pacifica_automation_example():
     print("🏢 CERES PACIFICA AUTOMATION - AGENT SWARM ORCHESTRATION")
     print("=" * 65)
     print("Business: Housing inspection automation for multiple HAs")
-    print("Complexity: Moderate (business process optimization)")
+    print("Complexity: Complex (multi-domain business automation)")
     print("Timeline: 3-4 weeks for MVP implementation")
     
     print(f"\n🔍 ANALYZING BUSINESS REQUIREMENTS...")
