@@ -50,24 +50,25 @@ class MasterOrchestrator:
     - Resource optimization
     """
     
-    def __init__(self, 
+    def __init__(self,
                  sessions_spawn_tool,
                  available_skills: List[str],
                  model_config: Dict[str, str],
-                 cost_config: Dict[str, float]):
+                 cost_config: Optional[Dict[str, float]] = None):
         """
         Initialize orchestrator with available resources
-        
+
         Args:
             sessions_spawn_tool: Function to spawn new agent sessions
             available_skills: List of available skill names
             model_config: Model routing configuration
             cost_config: Cost per model for budget optimization
+                (optional; unknown models default to $5/day)
         """
         self.sessions_spawn = sessions_spawn_tool
         self.available_skills = available_skills
         self.model_config = model_config
-        self.cost_config = cost_config
+        self.cost_config = cost_config or {}
         self.active_swarms = {}
         self.coordination_history = []
     
@@ -252,19 +253,19 @@ class MasterOrchestrator:
             },
             'development': {
                 'role': 'Development Specialist',
-                'model': 'sonnet-4',
+                'model': 'claude-sonnet-5',
                 'skills': ['coding-agent', 'research'],
                 'focus': 'Software development and architecture'
             },
             'frontend': {
-                'role': 'Frontend Specialist', 
-                'model': 'sonnet-4',
+                'role': 'Frontend Specialist',
+                'model': 'claude-sonnet-5',
                 'skills': ['remotion', 'frontend-design'],
                 'focus': 'User interface and experience'
             },
             'backend': {
                 'role': 'Backend Specialist',
-                'model': 'sonnet-4', 
+                'model': 'claude-sonnet-5',
                 'skills': ['research', 'excel'],
                 'focus': 'Server logic and data management'
             },
@@ -282,7 +283,7 @@ class MasterOrchestrator:
             },
             'business': {
                 'role': 'Business Analyst',
-                'model': 'opus-4.5',
+                'model': 'claude-opus-4-8',
                 'skills': ['research', 'excel', 'second-brain'],
                 'focus': 'Strategy and process optimization'
             }
@@ -306,7 +307,7 @@ class MasterOrchestrator:
         # Division coordinator
         coordinator = AgentSpec(
             role=f"{division.title()} Division Coordinator",
-            model=self.model_config.get("coordinators", "sonnet-4"),
+            model=self.model_config.get("coordinators", "claude-sonnet-5"),
             skills=['research', 'excel'],  # Coordination skills
             focus_area=f"Coordinate {division} division activities",
             coordination_level=2
@@ -450,31 +451,37 @@ Begin your specialized work now."""
             "estimated_cost_so_far": (time.time() - swarm["created"]) / 86400 * swarm["architecture"]["estimated_cost"]
         }
 
-# Example usage
-if __name__ == "__main__":
+def main():
+    """CLI entry point: run a demonstration swarm with a mock spawner."""
+
     # Mock configuration for demonstration
     def mock_sessions_spawn(task, model, label):
         return f"session_{label}_{int(time.time())}"
-    
+
     orchestrator = MasterOrchestrator(
         sessions_spawn_tool=mock_sessions_spawn,
         available_skills=["research", "excel", "remotion", "humanizer", "tweet-writer", "frontend-design"],
         model_config={
-            "orchestrator": "opus-4.5",
-            "coordinators": "sonnet-4",
+            "orchestrator": "claude-opus-4-8",
+            "coordinators": "claude-sonnet-5",
             "specialists": "deepseek",
             "qa": "kimi"
         },
         cost_config={
-            "opus-4.5": 20.0,
-            "sonnet-4": 10.0, 
+            "claude-opus-4-8": 20.0,
+            "claude-sonnet-5": 10.0,
             "deepseek": 3.0,
             "kimi": 2.0,
             "gemini": 4.0
         }
     )
-    
+
     # Test with complex task
     result = orchestrator.spawn_swarm("Build a comprehensive real estate analytics platform with market data, property valuations, and investor dashboards")
-    
+
     print("Swarm spawned:", json.dumps(result, indent=2, default=str))
+
+
+# Example usage
+if __name__ == "__main__":
+    main()

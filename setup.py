@@ -4,8 +4,7 @@ Dynamic Agent Swarm Orchestrator
 Setup script for pip installation
 """
 
-from setuptools import setup, find_packages
-import os
+from setuptools import setup
 
 # Read README for long description
 def read_readme():
@@ -32,7 +31,8 @@ setup(
         "Source Code": "https://github.com/bbuxton0823/agent-swarm-orchestrator",
         "Discussions": "https://github.com/bbuxton0823/agent-swarm-orchestrator/discussions",
     },
-    packages=find_packages(),
+    packages=["swarm_orchestrator"],
+    package_dir={"swarm_orchestrator": "src"},
     classifiers=[
         "Development Status :: 4 - Beta",
         "Intended Audience :: Developers",
@@ -51,14 +51,8 @@ setup(
         "Operating System :: OS Independent",
     ],
     python_requires=">=3.8",
-    install_requires=[
-        # Core dependencies only
-        "pydantic>=1.8.0,<2.0.0",
-        "numpy>=1.21.0",
-        "rich>=10.0.0",
-        "click>=8.0.0",
-        "requests>=2.27.0",
-    ],
+    # The core orchestrator uses only the Python standard library.
+    install_requires=[],
     extras_require={
         "dev": [
             "pytest>=6.2.0",
@@ -102,17 +96,10 @@ setup(
     },
     entry_points={
         "console_scripts": [
-            "swarm-orchestrator=src.orchestrator:main",
-            "swarm-monitor=src.monitoring:main",
-            "swarm-benchmark=src.benchmark:main",
+            "swarm-orchestrator=swarm_orchestrator.orchestrator:main",
         ],
     },
     include_package_data=True,
-    package_data={
-        "": ["*.md", "*.txt", "*.yaml", "*.json"],
-        "examples": ["*.py"],
-        "docs": ["*.md", "*.rst"],
-    },
     keywords=[
         "ai", "agents", "orchestration", "swarm", "coordination", 
         "automation", "multi-agent", "distributed", "claude", "openclaw",
