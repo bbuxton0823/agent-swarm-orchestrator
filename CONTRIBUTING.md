@@ -71,8 +71,7 @@ git clone https://github.com/[your-username]/agent-swarm-orchestrator
 cd agent-swarm-orchestrator
 
 # Set up development environment
-pip install -r requirements-dev.txt
-pip install -e .
+pip install -e ".[dev]"
 
 # Run tests to ensure everything works
 python -m pytest tests/
@@ -100,12 +99,6 @@ python -m pytest tests/
    ```bash
    # Run full test suite
    python -m pytest tests/
-   
-   # Run performance tests
-   python -m pytest tests/performance/
-   
-   # Run integration tests
-   python -m pytest tests/integration/
    ```
 
 5. **Documentation**

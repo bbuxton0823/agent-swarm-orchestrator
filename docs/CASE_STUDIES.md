@@ -25,7 +25,7 @@ This document presents real-world applications of dynamic agent swarm orchestrat
 
 ### Swarm Architecture
 ```
-Master Orchestrator (Opus 4.5)
+Master Orchestrator (Claude Opus 4.8)
 ├── Content Creator (Gemini + tweet-writer + humanizer)
 └── QA Specialist (Kimi + humanizer + self-improvement)
 ```
@@ -56,7 +56,7 @@ Master Orchestrator (Opus 4.5)
 
 ### Swarm Architecture
 ```
-Master Orchestrator (Opus 4.5)
+Master Orchestrator (Claude Opus 4.8)
 ├── Market Researcher (DeepSeek + research + web_search)
 ├── Data Analyst (DeepSeek + excel + research)
 ├── Competitor Analyst (DeepSeek + research + youtube-watcher)
@@ -96,12 +96,12 @@ Master Orchestrator (Opus 4.5)
 
 ### Swarm Architecture
 ```
-Master Orchestrator (Opus 4.5)
-├── Business Division Coordinator (Sonnet 4)
+Master Orchestrator (Claude Opus 4.8)
+├── Business Division Coordinator (Claude Sonnet 5)
 │   ├── Business Analyst (Sonnet + research + second-brain)
 │   ├── Process Designer (Sonnet + excel + research)
 │   └── Compliance Specialist (DeepSeek + research)
-├── Development Division Coordinator (Sonnet 4)
+├── Development Division Coordinator (Claude Sonnet 5)
 │   ├── Backend Developer (Sonnet + research + excel)
 │   ├── Frontend Developer (Sonnet + frontend-design)
 │   └── Integration Specialist (DeepSeek + research)
@@ -158,7 +158,7 @@ Master Orchestrator (Opus 4.5)
 
 ### Swarm Architecture (32 Agents)
 ```
-Master Orchestrator (Opus 4.5)
+Master Orchestrator (Claude Opus 4.8)
 ├── Research Division (11 agents)
 │   ├── Market Research Squad (5 agents)
 │   ├── Technical Research Squad (3 agents)

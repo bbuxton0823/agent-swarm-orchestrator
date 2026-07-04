@@ -70,7 +70,7 @@ class DivisionCoordinator:
 **Role:** Coordinate 3-5 specialist agents within a functional area
 ```python
 class SquadLeader:
-    def __init__(self, specialty, model="sonnet-4"):
+    def __init__(self, specialty, model="claude-sonnet-5"):
         self.specialty = specialty  # 'frontend', 'backend', 'data-analysis'
         self.agents = []
         self.model = model
@@ -96,8 +96,8 @@ class SpecialistAgent:
 **Projected Swarm:** 32 agents across 4 divisions
 
 ```
-Master Orchestrator (Opus 4.5)
-├── Research Division Coordinator (Sonnet 4)
+Master Orchestrator (Claude Opus 4.8)
+├── Research Division Coordinator (Claude Sonnet 5)
 │   ├── Market Research Squad (5 agents)
 │   │   ├── Industry Analyst (DeepSeek + research)
 │   │   ├── Competitor Analyst (DeepSeek + research)  
@@ -113,7 +113,7 @@ Master Orchestrator (Opus 4.5)
 │       ├── User Journey Mapper (Sonnet + research)
 │       └── Requirements Analyst (Sonnet + research)
 │
-├── Development Division Coordinator (Sonnet 4)
+├── Development Division Coordinator (Claude Sonnet 5)
 │   ├── Frontend Squad (6 agents)
 │   │   ├── React Developer (Sonnet + remotion + frontend-design)
 │   │   ├── UI Component Builder (Sonnet + remotion)
@@ -231,10 +231,17 @@ class CoordinationMessage:
 # Clone and setup
 git clone https://github.com/bbuxton0823/agent-swarm-orchestrator
 cd agent-swarm-orchestrator
-pip install -r requirements.txt
+pip install -e .
 
-# Run example swarm
+# Run example swarm (uses a mock spawner; no API keys required)
 python examples/real_estate_platform.py
+
+# Or run the built-in demo
+swarm-orchestrator
+
+# Run the test suite
+pip install pytest
+python -m pytest tests/
 ```
 
 ### Integration with OpenClaw
@@ -242,25 +249,29 @@ python examples/real_estate_platform.py
 from swarm_orchestrator import MasterOrchestrator
 
 orchestrator = MasterOrchestrator(
-    session_spawn_tool=sessions_spawn,
+    sessions_spawn_tool=sessions_spawn,  # your session-spawning function
     available_skills=["research", "excel", "remotion", "humanizer", "tweet-writer"],
     model_config={
-        "orchestrator": "opus-4.5",
-        "coordinators": "sonnet-4", 
+        "orchestrator": "claude-opus-4-8",
+        "coordinators": "claude-sonnet-5",
         "specialists": "deepseek"
+    },
+    cost_config={
+        "claude-opus-4-8": 20.0,
+        "claude-sonnet-5": 10.0,
+        "deepseek": 3.0
     }
 )
 
-result = orchestrator.execute_task("Build real estate analytics platform")
+result = orchestrator.spawn_swarm("Build real estate analytics platform")
 ```
 
 ## 📚 Documentation
 
-- [Architecture Deep Dive](docs/ARCHITECTURE.md)
-- [Coordination Patterns](docs/COORDINATION.md)  
-- [Cost Optimization Guide](docs/COST_OPTIMIZATION.md)
 - [Case Studies](docs/CASE_STUDIES.md)
-- [API Reference](docs/API.md)
+
+Additional guides (architecture deep dive, coordination patterns, cost
+optimization, API reference) are planned — contributions welcome.
 
 ## 🤝 Contributing
 
